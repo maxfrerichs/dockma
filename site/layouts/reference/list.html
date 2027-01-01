@@ -6,7 +6,7 @@
   <p>Generated from the CLI's ArgumentParser definitions.</p>
   <ul class="cmds">
     {{- range .Pages.ByWeight }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Params.summary }}</p></li>
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .RawSummary }}</p></li>
     {{- end }}
   </ul>
 </article>

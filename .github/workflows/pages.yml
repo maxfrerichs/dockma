@@ -24,8 +24,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HUGO_VERSION: 0.168.0
-  HUGO_SHA256: 787f100057328824f38c6ad7c87ff10d6451ae0a7bc39cedaad0dd2bcde17e53
+  HUGO_VERSION: 0.174.0
+  HUGO_SHA256: c3367adda12042c316a01adcb5da05ad2bc1780bc8d0edb75ee825123e66146d
 
 jobs:
   build:
