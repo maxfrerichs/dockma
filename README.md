@@ -295,12 +295,14 @@ site/                 website (Hugo), deployed by .github/workflows/pages.yml
   - Each UDP client gets its own tunnel, which ends 90 s after its last packet, as with docker-proxy.
   - With `--port-bind-address 0.0.0.0` on a Mac with several addresses, a UDP reply can leave from a different address than the client used.
   - A UDP port tracks at most 256 clients (a new one ends the least recently active), and drops datagrams beyond 16 MiB queued for the VM.
+  - About 1 TCP connection in 3,000 to 20,000 to a published port receives the whole response but never its end, so a client that waits for the server to close (HTTP/1.0, `Connection: close`, a raw socket read to EOF) waits until its own timeout. Clients that read a length or chunked body, which is most HTTP/1.1 clients, aren't affected. The VM's vsock sometimes drops the guest's half-close; a minimal guest-to-host test reproduces it without dockma's forwarding code, with both the 6.18 and 7.3 kernels. No fix is known yet.
 - **Memory:**
   - The guest root filesystem lives in RAM (about 163 MB).
   - The balloon device is attached, but nothing reclaims guest memory yet.
 - **Shutdown:** a stop that runs out of time hard-stops the VM (after 25 s, or 2 s without an agent), and unflushed ext4 writes can be lost.
 - **Trust:**
   - Whatever can write the state directory controls the VM as root on the next boot, through `daemon.json`, `ca-certificates/` and `certs.d/`.
+  - A container that mounts your home directory, or a directory above a sensitive one, can read and write those files as you: `~/.ssh`, `~/Library/LaunchAgents` (code that runs at your next login), and `~/.dockma` (the VM, as above). Mount only the directories a container needs.
   - A privileged container, or one without seccomp, can open vsock and pose as the agent. Such a container controls the VM anyway.
   - The CLI and daemon check each other's signing identifier, but ad-hoc signed builds carry no team, so any local process can sign itself with that identifier. Any of your processes can use `docker.sock` anyway.
 - **Ownership:** the Mac reports whoever asks as the owner of files on the share, so every user in a container (`root`, `www-data`, uid 1000) owns your files. The guest doesn't check owners or modes there; the Mac does, as you, so a read-only or unreadable file stays that way.
