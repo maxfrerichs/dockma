@@ -98,7 +98,8 @@ def dmesg_time(text):
 
 def docker_time(text):
     # The log holds earlier boots too; the last match is this boot's.
-    times = re.findall(r'time="[^"]*T\d\d:(\d\d):([\d.]+)Z" level=\w+ msg="' + re.escape(text), docker_log)
+    # A guest with the Mac's time zone writes an offset instead of Z.
+    times = re.findall(r'time="[^"]*T\d\d:(\d\d):([\d.]+)(?:Z|[+-]\d\d:\d\d)" level=\w+ msg="' + re.escape(text), docker_log)
     if not times:
         return None
     minutes, seconds = times[-1]
