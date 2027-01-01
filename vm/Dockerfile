@@ -72,7 +72,7 @@ RUN go mod download
 COPY agent/ ./
 ARG DEBUG=0
 # Go checks the module against sum.golang.org, as it does the agent's dependencies.
-ARG DELVE_VERSION=v1.27.2
+ARG DELVE_VERSION=v1.28.0
 # The debug guest's agent keeps its symbols and skips optimizations for Delve.
 RUN go vet ./... && go test ./... \
  && mkdir -p /out/debug \
