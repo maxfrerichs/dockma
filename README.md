@@ -303,6 +303,7 @@ site/                 website (Hugo), deployed by .github/workflows/pages.yml
   - Whatever can write the state directory controls the VM as root on the next boot, through `daemon.json`, `ca-certificates/` and `certs.d/`.
   - A privileged container, or one without seccomp, can open vsock and pose as the agent. Such a container controls the VM anyway.
   - The CLI and daemon check each other's signing identifier, but ad-hoc signed builds carry no team, so any local process can sign itself with that identifier. Any of your processes can use `docker.sock` anyway.
+- **Ownership:** the Mac reports whoever asks as the owner of files on the share, so every user in a container (`root`, `www-data`, uid 1000) owns your files. The guest doesn't check owners or modes there; the Mac does, as you, so a read-only or unreadable file stays that way.
 - **File events:** changes on the Mac fire inotify events only for bind mounts under home, and only while the agent is connected; changes made during a guest reboot are missed. A container's own delete raises a second `DELETE` when the Mac reports it back. If FSEvents drops events, or a burst of changes overflows the agent's queue, those changes raise none. At most 256 mounts are watched.
 - **Shell:** `dockma shell` needs a live agent. If the agent is dead, only `dockma restart` gets you in.
 - **GPU:** containers get no GPU acceleration. macOS 27 could carry a virtio-gpu device with Venus (Vulkan only), but dockma doesn't implement one. For GPU work, use a krunkit-based engine or run natively.

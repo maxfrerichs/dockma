@@ -30,7 +30,7 @@ fi
 user_daemon_json=
 # A failed run leaves nothing behind that would make the next run fail.
 cleanup() {
-	docker rm -f dockma-e2e-nginx dockma-e2e-echo dockma-e2e-held dockma-e2e-dind dockma-e2e-k3s dockma-e2e-notify >/dev/null 2>&1 || true
+	docker rm -f dockma-e2e-nginx dockma-e2e-echo dockma-e2e-held dockma-e2e-dind dockma-e2e-k3s dockma-e2e-notify dockma-e2e-perm-root >/dev/null 2>&1 || true
 	docker network rm dockma-e2e-net >/dev/null 2>&1 || true
 	docker volume rm dockma-e2e dockma-e2e-notify >/dev/null 2>&1 || true
 	[ -z "${marker:-}" ] || rm -f -- "$marker"
@@ -38,6 +38,9 @@ cleanup() {
 	"$HOME"/.dockma-e2e-notify-*)
 		"$DOCKMA" shell -- umount "$notify_dir/mfile" >/dev/null 2>&1 || true
 		rm -rf -- "$notify_dir" ;;
+	esac
+	case "${perm_dir:-}" in
+	"$HOME"/.dockma-e2e-perm-*) rm -rf -- "$perm_dir" ;;
 	esac
 	[ -z "${holder:-}" ] || kill "$holder" 2>/dev/null || true
 	if [ -n "$user_daemon_json" ]; then
@@ -158,6 +161,25 @@ docker run --rm --security-opt systempaths=unconfined --cap-drop SYS_ADMIN -v "$
 docker rm -f dockma-e2e-notify >/dev/null
 docker volume rm dockma-e2e-notify >/dev/null
 rm -rf -- "$notify_dir"
+
+step "a non-root user can chmod and touch what it just wrote on the share"
+# The Mac answers a getattr from root with owner 0:0. With the guest's own owner check
+# on (virtiofs default_permissions), the inode kept that, and the user who wrote the file
+# got EPERM until the attributes expired: composer's unzip failed on it. A root container
+# stats the share in a loop, as dockerd and the agent do, while uid 1000 writes and chmods.
+perm_dir=$(mktemp -d "$HOME/.dockma-e2e-perm-XXXXXX")
+docker run -d --name dockma-e2e-perm-root -v "$perm_dir:/w" alpine \
+	sh -c 'while :; do stat -c %u /w/* /w/*/* >/dev/null 2>&1; done' >/dev/null
+perm_bad=$(docker run --rm -u 1000:1000 -v "$perm_dir:/w" alpine sh -c '
+	bad=0
+	for i in $(seq 1 300); do
+		mkdir -p "/w/d$i"; echo x >"/w/d$i/f"
+		chmod 600 "/w/d$i/f" && chmod 755 "/w/d$i" && touch -d @1000000000 "/w/d$i" || bad=$((bad + 1))
+	done
+	echo "$bad"')
+docker rm -f dockma-e2e-perm-root >/dev/null
+[ "$perm_bad" = 0 ] || fail "chmod or touch on files and directories the user just wrote failed $perm_bad of 300 times"
+rm -rf -- "$perm_dir"
 
 step "stdin half-close (docker run -i)"
 [ "$(echo piped | docker run --rm -i alpine cat)" = piped ] || fail "stdin round trip"

@@ -33,6 +33,11 @@ WORKDIR /build/linux
 # Host file changes into guest inotify; built into virtiofs, which the agent feeds.
 COPY kernel/dockma_notify.c fs/fuse/
 RUN echo "virtiofs-y += dockma_notify.o" >>fs/fuse/Makefile
+# The Mac reports whoever asks as the owner, so a getattr by root leaves 0:0 on
+# the inode, and the guest's own owner check then refuses chmod and utime from
+# the user who wrote the file. Without default_permissions the Mac decides.
+RUN sed -i 's/ctx->default_permissions = 1;/ctx->default_permissions = 0;/' fs/fuse/virtio_fs.c \
+ && grep -q 'ctx->default_permissions = 0;' fs/fuse/virtio_fs.c
 COPY kernel/dockma.config kernel/debug.config /build/
 # DEBUG=1 (make guest DEBUG=1) builds the debug guest: docs/debugging.md.
 ARG DEBUG=0
