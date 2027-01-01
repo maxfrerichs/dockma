@@ -291,6 +291,18 @@ max_size=$(docker inspect --format '{{index .HostConfig.LogConfig.Config "max-si
 docker rm "$created" >/dev/null
 [ "$max_size" = 10m ] || fail "default log max-size is '$max_size', want 10m"
 
+step "vsock: the default seccomp profile refuses vsock sockets (README: Trust)"
+# Only a privileged or unconfined container gets past this and can dial the
+# host's control port posing as the agent.
+docker run --rm python:3-alpine python -c '
+import socket, sys
+try:
+    socket.socket(socket.AF_VSOCK, socket.SOCK_STREAM)
+except OSError:
+    sys.exit(0)
+sys.exit("a default container opened a vsock socket")
+' || fail "the default seccomp profile lets containers open vsock sockets"
+
 step "vsock: containers can't reach the agent, even without seccomp"
 docker run --rm --security-opt seccomp=unconfined python:3-alpine python -c '
 import socket, sys

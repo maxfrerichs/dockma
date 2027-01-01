@@ -41,6 +41,18 @@ private func makeGuest(protocol contents: String?) throws -> Paths {
     #expect(GuestImage.installedProtocol(at: file) == GuestImage.protocolVersion)
 }
 
+/// The vsock ports are duplicated in vm/agent/main.go; a mismatch only shows at runtime.
+@Test func agentPortsMatchHost() throws {
+    let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let source = try String(contentsOf: repo.appendingPathComponent("vm/agent/main.go"), encoding: .utf8)
+    var ports: [String: UInt32] = [:]
+    for match in source.matches(of: #/(?m)^\s*(\w+)Port\s*=\s*(\d+)\s*$/#) {
+        ports[String(match.1)] = UInt32(match.2)
+    }
+    typealias Port = VMConfigurationBuilder.Port
+    #expect(ports == ["docker": Port.docker, "control": Port.control, "tunnel": Port.tunnel, "shell": Port.shell])
+}
+
 @Test func guestOriginParsesTheStamp() throws {
     let paths = try makeGuest(protocol: nil)
     defer { try? FileManager.default.removeItem(at: paths.root) }
