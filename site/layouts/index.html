@@ -1,27 +1,27 @@
 {{ define "main" -}}
-{{- /* The text is in content/_index.md; each "## " heading there starts a section. */ -}}
+{{- /* The text is in content/_index.md: the part before the first "## " goes into the hero, and each "## " heading starts a section. */ -}}
+{{- $parts := split (partial "expand.html" .Content) "<h2" -}}
 <header class="hero">
-{{ partial "whale.html" . }}
-  <div>
-    <h1 class="hero-title"><span class="wordmark">dockma</span><span class="tagline">{{ delimit .Params.tagline "<br>" | safeHTML }}</span></h1>
-    <div class="actions">
-      <a class="btn primary" href="{{ partial "expand.html" "{repo}" }}">GitHub →</a>
-      <a class="btn" href="#quick-start">Quick start ↓</a>
-    </div>
+{{ partial "drawing.html" . }}
+  <div class="hero-text">
+    <h1 class="wordmark">dockma</h1>
+    <p class="tagline">{{ .Params.tagline | markdownify }}</p>
+    {{- /* A break point after the host, so the install command wraps as "https://dockma.dev/ install.sh | sh". */}}
+    {{ replaceRE `(https?://[^/"<\s]+/)(install\.sh)` "$1<wbr>$2" (index $parts 0) | safeHTML }}
+    <table class="parts">
+      <caption>Parts list, FIG. 1</caption>
+      {{- range $i, $p := .Params.parts }}
+      <tr data-part="{{ add $i 1 }}"><th scope="row"><span class="num">{{ add $i 1 }}</span></th><td>{{ partial "expand.html" $p.name | markdownify }}</td><td class="value">{{ with $p.value }}{{ partial "expand.html" . }}{{ end }}</td></tr>
+      {{- end }}
+    </table>
   </div>
+  <p class="title-block"><span>FIG. 1 · dockma, exploded</span><span>MIT licence</span><a href="#limits">Early development</a></p>
 </header>
 
-<p class="status">{{ partial "expand.html" .Params.status | markdownify }}</p>
-
 <main>
-{{- range $i, $part := split (partial "expand.html" .Content) "<h2" }}
-{{- if $i }}
-<section{{ with findRESubmatch `^ id="([^"]+)"` $part 1 }} aria-labelledby="{{ index . 0 1 }}"{{ end }}>
-{{ print "<h2" $part | safeHTML }}</section>
-{{- else if strings.TrimSpace $part }}
-<section>
-{{ $part | safeHTML }}</section>
-{{- end }}
+{{- range after 1 $parts }}
+<section{{ with findRESubmatch `^ id="([^"]+)"` . 1 }} aria-labelledby="{{ index . 0 1 }}"{{ end }}>
+{{ print "<h2" . | safeHTML }}</section>
 {{- end }}
 </main>
 {{- end }}

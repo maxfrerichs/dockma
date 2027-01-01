@@ -1,0 +1,168 @@
+{{- /* FIG. 1 on the homepage: dockma taken apart, the Mac at the bottom, in isometric projection: one unit along a plate edge is (1, ±0.45), so every plate is 2:0.9. The laptop follows a 13-inch MacBook Air: base 300 x 212, lid 300 x 200 with a 16:10 display, a notch, a full keyboard and a wide trackpad. Parts 2 to 6 show what each layer does: three lanes (shell, Docker, ports) run up through dockmad's sockets, the vsock ports, the agent and the engine; the blue blocks and arrow are one docker run. scripts/site-drawing.py writes their geometry. The part labels come from the parts list in content/_index.md; data-part links each part to its row, so hovering a row draws that part in blue. */ -}}
+{{- $p := .Params.parts -}}
+<figure class="drawing">
+<svg viewBox="0 0 740 1398.4" role="img" aria-labelledby="fig1-title" fill="none" stroke-linejoin="round">
+  <title id="fig1-title">FIG. 1, an exploded drawing of dockma: your Mac at the bottom, then dockmad, vsock, dockma-agent, and the Linux kernel with Docker Engine at the top. Three lanes run up through the layers; the table under the drawing lists them. The Docker lane is drawn in blue: docker run in the Terminal goes to docker.sock, over vsock port 1024 to the agent's relay, to dockerd, which starts an alpine container.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 L10 5 L0 10 Z"/></marker>
+    <pattern id="keys" x="15" y="26" width="18" height="18" patternUnits="userSpaceOnUse"><rect class="keycap" x="1" y="1" width="16" height="16" rx="2"/></pattern>
+    <pattern id="fkeys" x="15" y="14" width="18" height="10" patternUnits="userSpaceOnUse"><rect class="keycap" x="1" y="1" width="16" height="8" rx="1.5"/></pattern>
+  </defs>
+<g class="bracket">
+    <path d="M92 38.9 H76 V600.8 H92"/>
+    <text x="58" y="319.9" transform="rotate(-90 58 319.9)">Linux VM</text>
+    <path d="M92 666.8 H76 V1388.4 H92"/>
+    <text x="58" y="1027.6" transform="rotate(-90 58 1027.6)">macOS</text>
+  </g>
+  <line class="axis" x1="360" y1="30.9" x2="360" y2="1348.4"/>
+  <g class="part" data-part="1" transform="translate(0 309)">
+    <!-- lid, in its own plane: 300 wide, 200 tall; the display is 282 x 176 (16:10) -->
+    <g transform="matrix(1 -0.45 0 1 104 770)">
+      <path class="face" d="M0 200 V10 Q0 0 10 0 H290 Q300 0 300 10 V200 Z"/>
+      <rect x="9" y="9" width="282" height="176" rx="3"/>
+      <rect class="notch" x="135" y="9" width="30" height="6" rx="2"/>
+      <path class="hair" d="M9 19 H291"/>
+      <rect class="face" x="30" y="34" width="222" height="124" rx="5"/>
+      <path class="hair" d="M30 48 H252"/>
+      <circle class="hair" cx="40" cy="41" r="3"/><circle class="hair" cx="50" cy="41" r="3"/><circle class="hair" cx="60" cy="41" r="3"/>
+      <text class="screen" x="42" y="72"><tspan class="sigil">$</tspan> docker run -it alpine</text>
+      <text class="screen" x="42" y="94"><tspan class="sigil">$</tspan> dockma shell</text>
+      <text class="screen" x="42" y="116">dockma:~#</text>
+      <rect class="cursor" x="120" y="106" width="7" height="12"/>
+    </g>
+    <!-- base: 300 wide, 212 deep, 10 thick -->
+    <path class="face" d="M104 970 L404 835 L616 930.4 L316 1065.4 Z"/>
+    <path d="M104 970 L104 980 L316 1075.4 L616 940.4 L616 930.4"/>
+    <g transform="matrix(1 -0.45 1 0.45 104 970)">
+      <rect class="keyboard" x="15" y="14" width="270" height="10" fill="url(#fkeys)"/>
+      <rect class="keyboard" x="15" y="26" width="270" height="72" fill="url(#keys)"/>
+      <path class="keycap" d="M16 99 h16 v16 h-16 z M34 99 h16 v16 h-16 z M52 99 h16 v16 h-16 z M70 99 h16 v16 h-16 z M88 99 h106 v16 h-106 z M196 99 h16 v16 h-16 z M214 99 h16 v16 h-16 z M232 108 h16 v7 h-16 z M250 99 h16 v7 h-16 z M250 108 h16 v7 h-16 z M268 108 h16 v7 h-16 z"/>
+      <rect class="hair" x="92" y="124" width="116" height="72" rx="5"/>
+      <path class="hair" d="M132 212 Q150 204 168 212"/>
+    </g>
+  </g>
+{{- /* scripts/site-drawing.py writes from here to the leaders. */}}
+  <path class="route" d="M360 1031 L360 904.7 L360 778.4" marker-mid="url(#arrow)"/>
+  <g class="part" data-part="2">
+    <path class="face" d="M360 666.8 L608 778.4 L360 890 L112 778.4 Z"/>
+    <path class="face" d="M112 778.4 L360 890 L360 904 L112 792.4 Z"/>
+    <path class="shade" d="M360 890 L608 778.4 L608 792.4 L360 904 Z"/>
+    <g class="block">
+    <path class="face" d="M189 727 L289 772 L267 781.9 L167 736.9 Z"/>
+    <path class="face" d="M167 736.9 L267 781.9 L267 805.9 L167 760.9 Z"/>
+    <path class="shade" d="M267 781.9 L289 772 L289 796 L267 805.9 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 167 736.9)" x="50" y="12">shell.sock</text>
+    </g>
+    <g class="block on-path">
+    <path class="face" d="M321 727 L421 772 L399 781.9 L299 736.9 Z"/>
+    <path class="face" d="M299 736.9 L399 781.9 L399 805.9 L299 760.9 Z"/>
+    <path class="shade" d="M399 781.9 L421 772 L421 796 L399 805.9 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 299 736.9)" x="50" y="12">docker.sock</text>
+    </g>
+    <g class="block">
+    <path class="face" d="M453 727 L553 772 L531 781.9 L431 736.9 Z"/>
+    <path class="face" d="M431 736.9 L531 781.9 L531 805.9 L431 760.9 Z"/>
+    <path class="shade" d="M531 781.9 L553 772 L553 796 L531 805.9 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 431 736.9)" x="50" y="12">localhost</text>
+    </g>
+  </g>
+  <path class="route" d="M360 754.4 L360 614.8 L360 475.2" marker-mid="url(#arrow)"/>
+  <g class="part" data-part="3">
+    <path class="vsock" d="M228 754.4 L228 475.2"/>
+    <text class="port" x="236" y="633.8">1027</text>
+    <path class="vsock on" d="M360 754.4 L360 475.2"/>
+    <text class="port" x="368" y="633.8">1024</text>
+    <path class="vsock" d="M492 754.4 L492 475.2"/>
+    <text class="port" x="500" y="633.8">1026</text>
+  </g>
+  <g class="part" data-part="4">
+    <path class="face" d="M360 363.6 L608 475.2 L360 586.8 L112 475.2 Z"/>
+    <path class="face" d="M112 475.2 L360 586.8 L360 600.8 L112 489.2 Z"/>
+    <path class="shade" d="M360 586.8 L608 475.2 L608 489.2 L360 600.8 Z"/>
+    <g class="block">
+    <path class="face" d="M189 423.8 L289 468.8 L267 478.7 L167 433.7 Z"/>
+    <path class="face" d="M167 433.7 L267 478.7 L267 502.7 L167 457.7 Z"/>
+    <path class="shade" d="M267 478.7 L289 468.8 L289 492.8 L267 502.7 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 167 433.7)" x="50" y="12">shell</text>
+    </g>
+    <g class="block on-path">
+    <path class="face" d="M321 423.8 L421 468.8 L399 478.7 L299 433.7 Z"/>
+    <path class="face" d="M299 433.7 L399 478.7 L399 502.7 L299 457.7 Z"/>
+    <path class="shade" d="M399 478.7 L421 468.8 L421 492.8 L399 502.7 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 299 433.7)" x="50" y="12">relay</text>
+    </g>
+    <g class="block">
+    <path class="face" d="M453 423.8 L553 468.8 L531 478.7 L431 433.7 Z"/>
+    <path class="face" d="M431 433.7 L531 478.7 L531 502.7 L431 457.7 Z"/>
+    <path class="shade" d="M531 478.7 L553 468.8 L553 492.8 L531 502.7 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 431 433.7)" x="50" y="12">ports</text>
+    </g>
+  </g>
+  <path class="route" d="M360 451.2 L360 314.6 L360 178" marker-mid="url(#arrow)"/>
+  <g class="part" data-part="5">
+    <path class="face" d="M360 66.4 L608 178 L360 289.6 L112 178 Z"/>
+    <path class="face" d="M112 178 L360 289.6 L360 307.6 L112 196 Z"/>
+    <path class="shade" d="M360 289.6 L608 178 L608 196 L360 307.6 Z"/>
+    <text class="edge" transform="matrix(1 0.45 0 1 112 178)" x="124" y="9">virtiofs · vsock · nftables</text>
+  </g>
+  <g class="part" data-part="6">
+    <g class="block on-path container">
+    <path class="face" d="M390 58.9 L446 84.1 L418 96.7 L362 71.5 Z"/>
+    <path class="face" d="M362 71.5 L418 96.7 L418 126.7 L362 101.5 Z"/>
+    <path class="shade" d="M418 96.7 L446 84.1 L446 114.1 L418 126.7 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 362 71.5)" x="28" y="15">alpine</text>
+    </g>
+    <g class="block">
+    <path class="face" d="M189 126.6 L289 171.6 L267 181.4 L167 136.4 Z"/>
+    <path class="face" d="M167 136.4 L267 181.4 L267 205.4 L167 160.4 Z"/>
+    <path class="shade" d="M267 181.4 L289 171.6 L289 195.6 L267 205.4 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 167 136.4)" x="50" y="12">sh</text>
+    </g>
+    <g class="block on-path">
+    <path class="face" d="M321 126.6 L421 171.6 L399 181.4 L299 136.4 Z"/>
+    <path class="face" d="M299 136.4 L399 181.4 L399 205.4 L299 160.4 Z"/>
+    <path class="shade" d="M399 181.4 L421 171.6 L421 195.6 L399 205.4 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 299 136.4)" x="50" y="12">dockerd</text>
+    </g>
+    <g class="block">
+    <path class="face" d="M453 126.6 L553 171.6 L531 181.4 L431 136.4 Z"/>
+    <path class="face" d="M431 136.4 L531 181.4 L531 205.4 L431 160.4 Z"/>
+    <path class="shade" d="M531 181.4 L553 171.6 L553 195.6 L531 205.4 Z"/>
+    <text class="tag" transform="matrix(1 0.45 0 1 431 136.4)" x="50" y="12">docker-proxy</text>
+    </g>
+  </g>
+  <path class="route" marker-end="url(#arrow)" d="M360 154 L390 117.1"/>
+  <g class="leaders">
+    <line x1="616" y1="1239.4" x2="650" y2="1219.4"/>
+    <line x1="608" y1="785.4" x2="650" y2="806.4"/>
+    <line x1="492" y1="614.8" x2="650" y2="614.8"/>
+    <line x1="608" y1="482.2" x2="650" y2="503.2"/>
+    <line x1="608" y1="187" x2="650" y2="240"/>
+    <line x1="553" y1="171.6" x2="650" y2="86"/>
+  </g>
+  {{- /* Each spot: circle x, circle y, label offset in y (the label goes below the circle where its leader comes from above). */}}
+  {{- $spots := slice (slice 662 1219.4 -12) (slice 662 806.4 32) (slice 662 614.8 -12) (slice 662 503.2 32) (slice 662 240 32) (slice 662 86 -12) }}
+  {{- range $i, $s := $spots }}
+  {{- with index $p $i }}
+  <g class="callout" data-part="{{ add $i 1 }}">
+    <circle cx="{{ index $s 0 }}" cy="{{ index $s 1 }}" r="13"/>
+    <text class="num" x="{{ index $s 0 }}" y="{{ index $s 1 }}">{{ add $i 1 }}</text>
+    <text class="lbl" x="{{ sub (index $s 0) 20 }}" y="{{ add (index $s 1) (index $s 2) }}" text-anchor="end">{{ partial "expand.html" .label }}</text>
+  </g>
+  {{- end }}
+  {{- end }}
+</svg>
+<figcaption>
+<p class="legend"><span class="key" aria-hidden="true"></span><span>One <code>docker run</code>: from the Terminal through each layer to dockerd, which starts the container.</span></p>
+<div class="lanes-box" role="region" aria-label="Lanes" tabindex="0">
+<table class="lanes">
+<thead><tr><th scope="col">Lane</th><th scope="col">dockmad</th><th scope="col">vsock</th><th scope="col">Agent</th><th scope="col">Guest</th></tr></thead>
+<tbody>
+<tr><th scope="row">Shell</th><td><code>shell.sock</code></td><td><code>1027</code></td><td>shell</td><td><code>sh</code></td></tr>
+<tr class="on-path"><th scope="row">Docker</th><td><code>docker.sock</code></td><td><code>1024</code></td><td>relay</td><td>dockerd</td></tr>
+<tr><th scope="row">Ports</th><td><code>localhost</code></td><td><code>1026</code></td><td>ports</td><td>docker-proxy</td></tr>
+</tbody>
+</table>
+</div>
+</figcaption>
+</figure>

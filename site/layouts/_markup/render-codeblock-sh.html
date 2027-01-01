@@ -1,5 +1,6 @@
-{{- /* A copyable command block: "#" comments go in span.c, which the copy button skips. {.install} is the one-line install command beside its button. */ -}}
+{{- /* A copyable command block: "#" comments go in span.c, which the copy button skips. {.install} is the one-line install command beside its button; label="…" names the button for screen readers. */ -}}
 {{- $id := printf "code-%d" .Ordinal -}}
+{{- $label := .Attributes.label | default "Copy commands" -}}
 {{- $lines := slice -}}
 {{- range split .Inner "\n" -}}
 {{- $lines = $lines | append (. | htmlEscape | replaceRE `(#.*)$` `<span class="c">$1</span>`) -}}
@@ -8,11 +9,11 @@
 {{- if eq .Attributes.class "install" -}}
 <div class="code install">
 <pre id="{{ $id }}"><span class="p">$ </span>{{ replace $text " | " "&nbsp;|&nbsp;" | safeHTML }}</pre>
-<button class="copy" type="button" data-copy="{{ $id }}">copy</button>
+<button class="copy" type="button" data-copy="{{ $id }}" aria-label="Copy install command">copy</button>
 </div>
 {{- else -}}
 <div class="code">
-<button class="copy" type="button" data-copy="{{ $id }}">copy</button>
+<button class="copy" type="button" data-copy="{{ $id }}" aria-label="{{ $label }}">copy</button>
 <pre id="{{ $id }}">{{ $text | safeHTML }}</pre>
 </div>
 {{- end -}}

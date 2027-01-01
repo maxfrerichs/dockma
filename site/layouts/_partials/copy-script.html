@@ -1,3 +1,4 @@
+<p class="sr-only" role="status" id="copy-status"></p>
 <script>
 document.querySelectorAll("[data-copy]").forEach(function (button) {
   button.addEventListener("click", function () {
@@ -12,10 +13,12 @@ document.querySelectorAll("[data-copy]").forEach(function (button) {
       .join("\n") + "\n";
     navigator.clipboard.writeText(text).then(function () {
       button.textContent = "copied";
+      document.getElementById("copy-status").textContent = "Copied to the clipboard.";
     }, function () {
       button.textContent = "failed";
+      document.getElementById("copy-status").textContent = "Copy failed. Select the text and copy it by hand.";
     }).then(function () {
-      setTimeout(function () { button.textContent = "copy"; }, 1500);
+      setTimeout(function () { button.textContent = "copy"; document.getElementById("copy-status").textContent = ""; }, 1500);
     });
   });
 });

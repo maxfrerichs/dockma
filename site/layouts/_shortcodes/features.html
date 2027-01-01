@@ -1,9 +1,12 @@
-{{- /* The feature grid, from the features list in the page's front matter. */ -}}
-<div class="grid">
-{{- range .Page.Params.features }}
-<div class="cell">
-<h3>{{ .title }}</h3>
-<p>{{ .body | markdownify }}</p>
-</div>
+{{- /* The feature list, from the features in the page's front matter: "major" entries form the first row, large; the rest follow as a compact list. */ -}}
+{{- $f := .Page.Params.features -}}
+<dl class="features">
+{{- range where $f "major" true }}
+<div><dt>{{ .title }}</dt><dd>{{ .body | markdownify }}</dd></div>
 {{- end }}
-</div>
+</dl>
+<dl class="features more">
+{{- range where $f "major" "!=" true }}
+<div><dt>{{ .title }}</dt><dd>{{ .body | markdownify }}</dd></div>
+{{- end }}
+</dl>

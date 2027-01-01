@@ -1,8 +1,10 @@
 {{ define "main" -}}
-<p class="crumbs"><a href="{{ "" | relURL }}">dockma</a> / <a href="{{ "reference/" | relURL }}">reference</a> / {{ .Title }}</p>
+<p class="crumbs"><a href="{{ "" | relURL }}">dockma</a> / <a href="{{ "reference/" | relURL }}">Command reference</a> / {{ .Title }}</p>
+<main>
 <article>
   <h1>{{ .Title }}</h1>
   {{ .Content }}
   <p class="note"><a href="{{ printf "https://github.com/%s/blob/main/README.md" site.Params.repo }}">Usage and configuration in the README →</a></p>
 </article>
+</main>
 {{- end }}

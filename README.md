@@ -1,6 +1,6 @@
 # dockma
 
-Lightweight Docker on macOS, free and open source. Website and command reference: <https://dockma.dev>
+Docker Engine in a small Linux VM on your Mac, free and MIT licensed. Website and command reference: <https://dockma.dev>
 
 ## tl;dr
 

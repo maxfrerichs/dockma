@@ -1,12 +1,20 @@
 
-/* Command reference pages */
-.crumbs { font-size: 13px; color: var(--muted); padding: 16px 0; }
-article { padding: 24px 0 40px; border-top: 2px solid var(--rule); }
-article h1 { font-weight: 800; font-size: 28px; letter-spacing: -0.02em; margin: 0 0 16px; }
-article pre { background: var(--code-bg); color: var(--code-ink); padding: 18px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 0 0 16px; }
+/* Command reference pages: the same sheet, read as a manual. */
+.crumbs { font: 500 14px/1 var(--display); color: var(--muted); padding: 18px 24px; margin: 0; border-bottom: 1px solid var(--line); }
+article { padding: 40px 24px 56px; max-width: 860px; }
+article h1 { font: 700 clamp(40px, 5vw, 60px)/1 var(--display); letter-spacing: -0.03em; margin: 0 0 20px; }
+article h2 { font-size: 30px; margin-top: 40px; }
+article h2::before { display: none; }
+article h3 { font: 600 19px/1.25 var(--display); margin: 28px 0 8px; }
+article pre { background: var(--film); border: 1px solid var(--ink); padding: 18px 20px; overflow-x: auto; font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
 article em { color: var(--muted); }
-.cmds { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rule); border-left: 2px solid var(--rule); display: grid; grid-template-columns: 1fr; }
-@media (min-width: 600px) { .cmds { grid-template-columns: 1fr 1fr; } }
-.cmds li { border-right: 2px solid var(--rule); border-bottom: 2px solid var(--rule); padding: 18px; }
-.cmds a { font-weight: 800; }
-.cmds p { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+/* Flag names are literal text; set them in mono. */
+article strong { font: 400 15px var(--mono); }
+article ul { padding-left: 1.2em; }
+.cmds { list-style: none; margin: 24px 0 0; padding: 0; }
+.cmds li { display: grid; gap: 2px 24px; border-top: 1px solid var(--line); padding: 14px 0; }
+.cmds li:last-child { border-bottom: 1px solid var(--line); }
+.cmds a { font: 700 22px/1.2 var(--display); }
+.cmds p { color: var(--muted); font-size: 15px; margin: 0; }
+@media (min-width: 700px) { .cmds li { grid-template-columns: 220px 1fr; align-items: baseline; } }
+@media (min-width: 960px) { .crumbs { padding-inline: 40px; } article { padding-inline: 40px; } }
