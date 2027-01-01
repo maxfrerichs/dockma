@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T22:00:00Z",
+  "title": "Design System: dockma",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Path Blue",
+        "canonical": "#2350ff",
+        "tonalRamp": [
+          "#08155c",
+          "#0f2496",
+          "#1a39d6",
+          "#2350ff",
+          "#4a6dff",
+          "#6f8cff",
+          "#b3c2ff",
+          "#eef1ff"
+        ]
+      },
+      "blue-dark": {
+        "role": "primary",
+        "displayName": "Path Blue (dark theme)",
+        "canonical": "#6f8cff",
+        "tonalRamp": [
+          "#08155c",
+          "#0f2496",
+          "#1a39d6",
+          "#2350ff",
+          "#4a6dff",
+          "#6f8cff",
+          "#b3c2ff",
+          "#eef1ff"
+        ]
+      },
+      "on-blue": {
+        "role": "neutral",
+        "displayName": "On Blue",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#15181c",
+          "#2a2f35",
+          "#4d535b",
+          "#6f767e",
+          "#9aa0a8",
+          "#c4c8cc",
+          "#e4e6e2",
+          "#ffffff"
+        ]
+      },
+      "on-blue-dark": {
+        "role": "neutral",
+        "displayName": "On Blue (dark theme)",
+        "canonical": "#0f1317",
+        "tonalRamp": [
+          "#0f1317",
+          "#161c22",
+          "#1a2026",
+          "#2a323b",
+          "#56606b",
+          "#a7aeb6",
+          "#e6e8ea",
+          "#f3f4f1"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "canonical": "#f3f4f1",
+        "tonalRamp": [
+          "#15181c",
+          "#2a2f35",
+          "#4d535b",
+          "#6f767e",
+          "#9aa0a8",
+          "#c4c8cc",
+          "#e4e6e2",
+          "#f3f4f1"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Drafting Paper (dark theme)",
+        "canonical": "#0f1317",
+        "tonalRamp": [
+          "#0f1317",
+          "#161c22",
+          "#1a2026",
+          "#2a323b",
+          "#56606b",
+          "#a7aeb6",
+          "#e6e8ea",
+          "#f3f4f1"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid",
+        "canonical": "#e4e6e2",
+        "tonalRamp": [
+          "#15181c",
+          "#2a2f35",
+          "#4d535b",
+          "#6f767e",
+          "#9aa0a8",
+          "#c4c8cc",
+          "#e4e6e2",
+          "#f3f4f1"
+        ]
+      },
+      "grid-dark": {
+        "role": "neutral",
+        "displayName": "Grid (dark theme)",
+        "canonical": "#1a2026",
+        "tonalRamp": [
+          "#0f1317",
+          "#161c22",
+          "#1a2026",
+          "#2a323b",
+          "#56606b",
+          "#a7aeb6",
+          "#e6e8ea",
+          "#f3f4f1"
+        ]
+      },
+      "film": {
+        "role": "neutral",
+        "displayName": "Film",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#15181c",
+          "#2a2f35",
+          "#4d535b",
+          "#6f767e",
+          "#9aa0a8",
+          "#c4c8cc",
+          "#e4e6e2",
+          "#ffffff"
+        ]
+      },
+      "film-dark": {
+        "role": "neutral",
+        "displayName": "Film (dark theme)",
+        "canonical": "#161c22",
+        "tonalRamp": [
+          "#0f1317",
+          "#161c22",
+          "#1a2026",
+          "#2a323b",
+          "#56606b",
+          "#a7aeb6",
+          "#e6e8ea",
+          "#f3f4f1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#15181c",
+        "tonalRamp": [
+          "#15181c",
+          "#2a2f35",
+          "#4d535b",
+          "#6f767e",
+          "#9aa0a8",
+          "#c4c8cc",
+          "#e4e6e2",
+          "#f3f4f1"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark theme)",
+        "canonical": "#e6e8ea",
+        "tonalRamp": [
+          "#0f1317",
+          "#161c22",
+          "#1a2026",
+          "#2a323b",
+          "#56606b",
+          "#a7aeb6",
+          "#e6e8ea",
+          "#f3f4f1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4d535b",
+        "tonalRamp": [
+          "#15181c",
+          "#2a2f35",
+          "#4d535b",
+          "#6f767e",
+          "#9aa0a8",
+          "#c4c8cc",
+          "#e4e6e2",
+          "#f3f4f1"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ink (dark theme)",
+        "canonical": "#a7aeb6",
+        "tonalRamp": [
+          "#0f1317",
+          "#161c22",
+          "#1a2026",
+          "#2a323b",
+          "#56606b",
+          "#a7aeb6",
+          "#e6e8ea",
+          "#f3f4f1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#9aa0a8",
+        "tonalRamp": [
+          "#15181c",
+          "#2a2f35",
+          "#4d535b",
+          "#6f767e",
+          "#9aa0a8",
+          "#c4c8cc",
+          "#e4e6e2",
+          "#f3f4f1"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark theme)",
+        "canonical": "#56606b",
+        "tonalRamp": [
+          "#0f1317",
+          "#161c22",
+          "#1a2026",
+          "#2a323b",
+          "#56606b",
+          "#a7aeb6",
+          "#e6e8ea",
+          "#f3f4f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The hero name only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2, with a 1.5px ink tick back to the section axis."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Major feature titles (600, 21px, -0.01em)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Archivo, sentence case: nav cells, captions, table heads, minor feature titles, title-block cells, the Copy button (600, 14px), FIG. 1 block labels (600, 14px) and callout labels (500, 17px)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Archivo section text and notes, max 58ch (about 75 characters of Archivo prose), text-wrap: pretty."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Notes, minor feature text, table cells; the FIG. 1 lanes table is 14px."
+      },
+      "mono": {
+        "displayName": "Code and values",
+        "purpose": "Paper Mono for literal text only: code blocks, the install command, measured values, parts-list values, reference flag names (400, 15px); FIG. 1 port numbers 14px, kernel edge text and Terminal text 13px. Inline code is 0.86em (0.82em in the tagline) with the weight and color of the text around it; 13px in the FIG. 1 legend and lanes table."
+      }
+    },
+    "shadows": [],
+    "lineWeights": [
+      {
+        "name": "hairline",
+        "value": "1px solid var(--line)",
+        "purpose": "Row and section rules, leaders."
+      },
+      {
+        "name": "full",
+        "value": "1.5px solid var(--ink)",
+        "purpose": "Sheet frame, nav strip, section heads, major features, install frame."
+      },
+      {
+        "name": "axis",
+        "value": "1px dashed var(--line)",
+        "purpose": "The section spine."
+      }
+    ],
+    "motion": [
+      {
+        "name": "explode",
+        "value": "0.9s cubic-bezier(0.16, 1, 0.3, 1), staggered 0.03s",
+        "purpose": "FIG. 1 parts slide apart along the axis on load; reduced motion disables it."
+      },
+      {
+        "name": "appear",
+        "value": "0.5s ease-out 0.7s",
+        "purpose": "Path, leaders and callouts fade in after the explode."
+      },
+      {
+        "name": "stroke",
+        "value": "stroke 0.2s, stroke-width 0.2s",
+        "purpose": "A part highlights when its parts-list row is hovered."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "600px",
+        "purpose": "Nav becomes a 4-column grid; FIG. 1 callout, block, port and edge labels hide, the callouts (r 24, 26px numbers) and bracket labels (30px) grow; the install Copy button goes under the command; the title block stretches."
+      },
+      {
+        "name": "table-stack",
+        "value": "700px",
+        "purpose": "Features go to 2 columns from here; below it the measured table and footer cells stack."
+      },
+      {
+        "name": "wide",
+        "value": "960px",
+        "purpose": "Two-column hero, 40px gutters."
+      },
+      {
+        "name": "features-rank",
+        "value": "1100px",
+        "purpose": "Major features 4 columns, the rest 3."
+      },
+      {
+        "name": "sticky-height",
+        "value": "min-height 820px",
+        "purpose": "Hero text column is sticky only from 960px wide and 820px tall."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "The primary action: copies a command. Blue, square.",
+      "html": "<button class=\"ds-copy\" type=\"button\">Copy</button>",
+      "css": ".ds-copy { font: 600 14px/1 'Archivo', system-ui, sans-serif; padding: 10px 16px; background: #2350ff; color: #fff; border: 0; border-radius: 0; cursor: pointer; } .ds-copy:hover { background: #15181c; color: #f3f4f1; } .ds-copy:focus-visible { outline: 2px solid #2350ff; outline-offset: 3px; } .ds-copy:active { background: #15181c; color: #f3f4f1; }"
+    },
+    {
+      "name": "Install Command",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "The hero one-liner in a 1.5px ink frame with the Copy button flush right.",
+      "html": "<div class=\"ds-install\"><pre><span class=\"ds-p\">$ </span>curl -fsSL https://dockma.dev/install.sh&nbsp;|&nbsp;sh</pre><button class=\"ds-install-copy\" type=\"button\">Copy</button></div>",
+      "css": ".ds-install { display: flex; align-items: stretch; background: #fff; border: 1.5px solid #15181c; } .ds-install pre { flex: 1; min-width: 0; margin: 0; padding: 15px 16px; font: 400 15px/1.6 'Paper Mono', ui-monospace, Menlo, monospace; font-variant-ligatures: none; white-space: pre-wrap; color: #15181c; } .ds-p { color: #2350ff; user-select: none; } .ds-install-copy { flex: none; padding: 0 18px; font: 600 14px/1 'Archivo', system-ui, sans-serif; background: #2350ff; color: #fff; border: 0; cursor: pointer; } .ds-install-copy:hover { background: #15181c; color: #f3f4f1; } .ds-install-copy:focus-visible { outline: 2px solid #2350ff; outline-offset: 3px; } .ds-install-copy:active { background: #15181c; } @media (max-width: 600px) { .ds-install { flex-direction: column; } .ds-install-copy { padding: 12px; } }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "card",
+      "refersTo": "code-block",
+      "description": "Commands on white film ruled in ink; muted comments, blue prompt.",
+      "html": "<div class=\"ds-code\"><pre><span class=\"ds-c\"># Start the VM</span>\ndockma start</pre></div>",
+      "css": ".ds-code { background: #fff; border: 1px solid #15181c; } .ds-code pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 400 14px/1.6 'Paper Mono', ui-monospace, Menlo, monospace; font-variant-ligatures: none; color: #15181c; } .ds-c { color: #4d535b; } .ds-code:focus-within { outline: 2px solid #2350ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Top Nav Strip",
+      "kind": "nav",
+      "refersTo": "nav-cell",
+      "description": "Ruled cells like a drawing border; hover fills a cell with ink.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-home\" href=\"#\">dockma</a><a href=\"#\">How it works</a><a href=\"#\">Quick start</a><a href=\"#\">Reference</a><a class=\"ds-end\" href=\"#\">GitHub</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; border-block: 1.5px solid #15181c; background: #f3f4f1; font: 500 15px/1 'Archivo', system-ui, sans-serif; } .ds-nav a { padding: 15px 20px; border-right: 1px solid #15181c; color: #15181c; text-decoration: none; } .ds-nav a:hover, .ds-nav a:active { background: #15181c; color: #f3f4f1; } .ds-nav a:focus-visible { outline: 2px solid #2350ff; outline-offset: 3px; } .ds-nav .ds-home { font: 700 21px/1 'Archivo', system-ui, sans-serif; padding-block: 12px; } .ds-nav .ds-end { margin-left: auto; border-right: 0; border-left: 1px solid #15181c; }"
+    },
+    {
+      "name": "Parts List",
+      "kind": "custom",
+      "refersTo": "callout-number",
+      "description": "Numbered rows naming each FIG. 1 part with its version; a hovered row turns its number blue.",
+      "html": "<table class=\"ds-parts\"><caption>Parts list, FIG. 1</caption><tr><th><span class=\"ds-num\">1</span></th><td>Your Mac, Apple Silicon</td><td class=\"ds-value\"></td></tr><tr><th><span class=\"ds-num\">5</span></th><td>Linux kernel from tinyconfig</td><td class=\"ds-value\">6.18.57</td></tr></table>",
+      "css": ".ds-parts { width: 100%; border-collapse: collapse; font: 400 15px/1.55 'Archivo', system-ui, sans-serif; color: #15181c; } .ds-parts caption { text-align: left; font: 700 14px/1 'Archivo', system-ui, sans-serif; padding-bottom: 8px; border-bottom: 1.5px solid #15181c; } .ds-parts th, .ds-parts td { border-bottom: 1px solid #9aa0a8; padding: 8px 10px 8px 0; text-align: left; font-weight: 400; } .ds-parts th { width: 36px; } .ds-value { font: 400 13px 'Paper Mono', ui-monospace, Menlo, monospace; color: #4d535b; text-align: right; } .ds-num { display: inline-grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: #15181c; color: #f3f4f1; font: 700 13px/1 'Archivo', system-ui, sans-serif; } .ds-parts tr:hover .ds-num, .ds-parts tr:focus-within .ds-num, .ds-parts tr:active .ds-num { background: #2350ff; color: #fff; }"
+    },
+    {
+      "name": "Feature List",
+      "kind": "custom",
+      "description": "Two definition lists. Major entries: 1.5px ink top rule, 600 21px title, 16px ink body. The rest: 1px hairline top rule, 600 15px title, one muted 15px line. No letters, icons or part references.",
+      "html": "<dl class=\"ds-features\"><div><dt>Your files, at the same path</dt><dd>Your home directory is shared into the VM through virtiofs.</dd></div></dl><dl class=\"ds-features ds-more\"><div><dt>Rosetta</dt><dd>amd64 images run through Rosetta.</dd></div><div><dt>Host time zone</dt><dd>The guest follows the Mac's zone.</dd></div></dl>",
+      "css": ".ds-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; color: #15181c; font-family: 'Archivo', system-ui, sans-serif; } .ds-features > div { border-top: 1.5px solid #15181c; padding: 14px 0 20px; } .ds-features dt { font: 600 21px/1.2 'Archivo', system-ui, sans-serif; letter-spacing: -0.01em; margin-bottom: 6px; } .ds-features dd { margin: 0; font-size: 16px; line-height: 1.5; } .ds-more { margin-top: 8px; } .ds-more > div { border-top: 1px solid #9aa0a8; padding: 10px 0; } .ds-more dt { font: 600 15px/1.35 'Archivo', system-ui, sans-serif; letter-spacing: 0; margin: 0 0 2px; } .ds-more dd { color: #4d535b; font-size: 15px; } .ds-features a { color: inherit; text-decoration-color: #2350ff; text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-features a:hover, .ds-features a:active { color: #2350ff; } .ds-features a:focus-visible { outline: 2px solid #2350ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Lanes Table",
+      "kind": "custom",
+      "description": "The FIG. 1 figcaption: a blue key line with the legend, then the lanes across the layers; the Docker row is blue. It is the text form of the block labels that hide at 600px and less.",
+      "html": "<figcaption class=\"ds-fig\"><p class=\"ds-legend\"><span class=\"ds-key\"></span><span>One <code>docker run</code>: from the Terminal through each layer to dockerd.</span></p><table class=\"ds-lanes\"><thead><tr><th scope=\"col\">Lane</th><th scope=\"col\">dockmad</th><th scope=\"col\">vsock</th><th scope=\"col\">Agent</th><th scope=\"col\">Guest</th></tr></thead><tbody><tr><th scope=\"row\">Shell</th><td><code>shell.sock</code></td><td><code>1027</code></td><td>shell</td><td><code>sh</code></td></tr><tr class=\"ds-on\"><th scope=\"row\">Docker</th><td><code>docker.sock</code></td><td><code>1024</code></td><td>relay</td><td>dockerd</td></tr><tr><th scope=\"row\">Ports</th><td><code>localhost</code></td><td><code>1026</code></td><td>ports</td><td>docker-proxy</td></tr></tbody></table></figcaption>",
+      "css": ".ds-fig { font: 400 14px/1.55 'Archivo', system-ui, sans-serif; color: #4d535b; } .ds-legend { display: flex; gap: 10px; align-items: center; margin: 0 0 10px; } .ds-key { flex: none; width: 28px; border-top: 2.6px solid #2350ff; } .ds-lanes { border-collapse: collapse; font-size: 14px; color: #15181c; } .ds-lanes th, .ds-lanes td { text-align: left; padding: 5px 16px 5px 0; border-bottom: 1px solid #9aa0a8; font-weight: 400; } .ds-lanes thead th { color: #4d535b; } .ds-lanes tbody th { font-weight: 600; } .ds-fig code { font: 400 13px 'Paper Mono', ui-monospace, Menlo, monospace; font-variant-ligatures: none; } .ds-on th, .ds-on td { color: #2350ff; } .ds-fig a:focus-visible, .ds-fig a:active { outline: 2px solid #2350ff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "title-block-link",
+      "description": "Ruled cells that close the sheet; the linked cell is ink-filled and turns blue on hover.",
+      "html": "<p class=\"ds-tb\"><span>FIG. 1 · dockma, exploded</span><span>MIT licence</span><a href=\"#\">Early development</a></p>",
+      "css": ".ds-tb { display: inline-flex; flex-wrap: wrap; margin: 0; border-top: 1px solid #15181c; border-left: 1px solid #15181c; font: 500 13px/1 'Archivo', system-ui, sans-serif; color: #15181c; } .ds-tb > * { padding: 9px 16px; border-right: 1px solid #15181c; } .ds-tb > :last-child { border-right: 0; } .ds-tb a { text-decoration: none; background: #15181c; color: #f3f4f1; } .ds-tb a:hover, .ds-tb a:active { background: #2350ff; color: #fff; } .ds-tb a:focus-visible { outline: 2px solid #2350ff; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "FIG. 1, the Assembly Drawing",
+    "overview": "The site is a technical drawing of dockma taken apart. The Mac sits at the base. dockmad, the vsock link and the Linux guest lift above it on one explode axis. Each part has a number, and a parts list names it. The page reads as one sheet of drafting film: a ruled frame, a title block at the end, content hung on baselines and leader lines.\n\nThe ink does the work. Black ink comes in two weights, a hairline and a full line. One blue ink marks the request path, the focused part, links and the primary action. Everything else is structure. The lettering is one grotesque, Archivo, in sentence case, as on a modern engineering drawing. A monospaced face, Paper Mono, marks only literal text: commands, paths, flags, versions and numbers. The drawing refuses the dark terminal landing page and the card-grid feature list.\n\nThe dark theme is the same drawing inverted: ink-black film, pale lines, a lighter blue for contrast. It is not a second design. The dark theme follows `prefers-color-scheme` only; the page has no theme switch.",
+    "keyCharacteristics": [
+      "One sheet: a ruled frame (1.5px ink) around the whole page, closed by a title block.",
+      "Two line weights: hairline (1px) for rows and leaders, full line (1.5px) for frames and heads.",
+      "One reserved ink (blue) for path, focus, links and action.",
+      "Archivo in sentence case for prose, headings and labels; Paper Mono only for literal text.",
+      "Numbered parts in filled circles.",
+      "No cards, no shadows, no rounded boxes."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved Ink Rule",
+        "body": "Blue marks only the path, the focused part, links and the primary action. If a blue element is none of these, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Inverted Sheet Rule",
+        "body": "The dark theme changes token values only. Layout, line weights and roles stay the same.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "All text is sentence case with no added letter-spacing. Only display sizes take negative tracking (wordmark -0.035em, h2 -0.02em, reference h1 -0.03em). Nothing is set in tracked capitals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Means Literal Rule",
+        "body": "Paper Mono is only for literal text: a command, path, flag, version or number that a user types or a machine reports. Never set prose, headings or labels in mono. In running text, mark a literal with the mono family only, not with a fill or a box.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Axis Rule",
+        "body": "Every section hangs off one vertical axis, the explode line of FIG. 1. Do not add a second column of content beside it.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Lift Rule",
+        "body": "Nothing floats above the sheet. If an element needs emphasis, give it a full line or ink fill, never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Path Blue (#2350ff, #6f8cff dark) only for the request path, the focused part, links, focus and the primary action.",
+      "Do separate rows with 1px hairlines (#9aa0a8) and frames with 1.5px ink (#15181c).",
+      "Do number parts in filled ink circles.",
+      "Do set prose, headings and labels in Archivo, in sentence case.",
+      "Do mark inline commands, paths, flags, versions and values with Paper Mono only.",
+      "Do give every measured number its version and its source.",
+      "Do hang new sections off the one dashed axis, max 980px wide.",
+      "Do keep the one load motion inside `prefers-reduced-motion: no-preference`."
+    ],
+    "donts": [
+      "Don't use cards, shadows or rounded boxes.",
+      "Don't add a second accent color or use blue for decoration.",
+      "Don't use the Docker logo or any Apple mark.",
+      "Don't set prose, headings or labels in mono, set text in uppercase with letter-spacing, or add a third or condensed family.",
+      "Don't put a kicker or eyebrow line above a heading.",
+      "Don't make hover the only way to reach information."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "d36bce7f00d303a91366e8370decc70b84df3873cde4221513dfa3495d96fff2"
+  }
+}

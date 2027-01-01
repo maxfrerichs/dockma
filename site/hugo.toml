@@ -5,9 +5,8 @@ disableKinds = ["taxonomy", "term", "RSS"]
 enableRobotsTXT = true
 
 [params]
-  homeTitle = "dockma – Docker on macOS without the hassle"
-  description = "dockma runs the Docker engine in a lightweight Linux VM on Apple Silicon Macs, using Virtualization.framework. Free and open source."
-  tagline = "Lightweight Docker on macOS, free and open source."
+  homeTitle = "dockma – Docker Engine in a small Linux VM on your Mac"
+  description = "dockma runs Docker Engine in a small Linux VM on Apple Silicon Macs, on Apple's Virtualization.framework. Your docker CLI stays on the Mac. Free and MIT licensed."
   # CI overrides this with HUGO_PARAMS_REPO=<owner>/<repo>.
   repo = "maxfrerichs/dockma"
   # Measured by scripts/bench.sh, so not derivable from source; update by hand.

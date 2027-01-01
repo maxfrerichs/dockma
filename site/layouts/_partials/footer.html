@@ -1,5 +1,11 @@
 {{- $gh := printf "https://github.com/%s" site.Params.repo -}}
-<footer>
+<footer class="sheet">
+  <div class="cells">
+    <p class="cell name">dockma</p>
+    <p class="cell">Docker Engine in a small Linux VM on your Mac</p>
+    <p class="cell">MIT licence</p>
+    <p class="cell">Sheet 1 of 1</p>
+  </div>
   <nav aria-label="Project links">
     <a href="{{ "reference/" | relURL }}">Command reference</a>
     <a href="{{ $gh }}/blob/main/README.md">README</a>
@@ -7,5 +13,5 @@
     <a href="{{ $gh }}/blob/main/CONTRIBUTING.md">Contributing</a>
     <a href="{{ $gh }}/issues">Issues</a>
   </nav>
-  <p>Docker and the Docker logo are trademarks of Docker, Inc. dockma is not affiliated with or endorsed by Docker, Inc.</p>
+  <p class="tm">Docker and the Docker logo are trademarks of Docker, Inc. dockma is not affiliated with or endorsed by Docker, Inc.</p>
 </footer>

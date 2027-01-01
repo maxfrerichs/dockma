@@ -1,0 +1,8 @@
+{{- $gh := printf "https://github.com/%s" site.Params.repo -}}
+<nav class="top" aria-label="Site">
+  <a class="home" href="{{ "" | relURL }}">dockma</a>
+  <a href="{{ "#vm" | relURL }}">How it works</a>
+  <a href="{{ "#quick-start" | relURL }}">Quick start</a>
+  <a href="{{ "reference/" | relURL }}">Reference</a>
+  <a class="end" href="{{ $gh }}">GitHub</a>
+</nav>
