@@ -99,7 +99,12 @@ public enum GuestRelease {
 
     /// Fetches `url` to `file` with curl, which follows redirects and reads `file://` too.
     private static func download(_ url: URL, to file: URL, showsProgress: Bool) throws {
-        let arguments = ["-fL", "--retry", "2", "--proto-redir", "=https", showsProgress ? "--progress-bar" : "-sS",
+        // Gives up on a connection that doesn't open or that stalls, so a dead
+        // download doesn't hold the install lock. No overall limit: a slow link still finishes.
+        // No --retry: macOS's curl 8.14.1 then exits 0 after a failed transfer.
+        let arguments = ["-fL", "--proto-redir", "=https",
+                         "--connect-timeout", "20", "--speed-limit", "1024", "--speed-time", "30",
+                         showsProgress ? "--progress-bar" : "-sS",
                          "-o", file.path, url.absoluteString]
         let result = try Subprocess.run("/usr/bin/curl", arguments: arguments, inheritingStandardError: showsProgress)
         guard result.status == 0 else {
