@@ -46,6 +46,9 @@ func newPortWatcher() *portWatcher {
 				var d net.Dialer
 				return d.DialContext(ctx, "unix", dockerSocket)
 			},
+			// Bounds the wait for the events stream's headers, which dockerd
+			// sends at once; the stream itself stays open without a deadline.
+			ResponseHeaderTimeout: relistTimeout,
 		}},
 	}
 }
@@ -165,7 +168,13 @@ func (w *portWatcher) watch(ctx context.Context, opened func()) error {
 	}
 }
 
+// relistTimeout bounds one container listing, so a dockerd that accepts
+// connections but stops answering ends the watch instead of hanging it.
+var relistTimeout = 10 * time.Second
+
 func (w *portWatcher) relist(ctx context.Context) error {
+	ctx, cancel := context.WithTimeout(ctx, relistTimeout)
+	defer cancel()
 	req, _ := http.NewRequestWithContext(ctx, "GET", "http://docker/containers/json", nil)
 	resp, err := w.client.Do(req)
 	if err != nil {
