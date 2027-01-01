@@ -125,7 +125,7 @@ nav.top .end { margin-left: auto; border-right: 0; border-left: 1px solid var(--
 .lanes tbody th { font-weight: 600; }
 .lanes .on-path th, .lanes .on-path td { color: var(--blue); }
 .drawing .key { flex: none; width: 28px; border-top: 2.6px solid var(--blue); }
-.drawing .num { all: unset; fill: var(--paper); font: 700 15px var(--display); text-anchor: middle; dominant-baseline: central; }
+.drawing .num { all: unset; fill: var(--paper); stroke: none; font: 700 15px var(--display); text-anchor: middle; dominant-baseline: central; }
 .drawing .lbl { fill: var(--ink); font: 500 17px var(--display); }
 /* Hovering a row of the parts list draws its part in blue. */
 .hero:has(tr[data-part="1"]:hover) [data-part="1"],
@@ -134,6 +134,8 @@ nav.top .end { margin-left: auto; border-right: 0; border-left: 1px solid var(--
 .hero:has(tr[data-part="4"]:hover) [data-part="4"],
 .hero:has(tr[data-part="5"]:hover) [data-part="5"],
 .hero:has(tr[data-part="6"]:hover) [data-part="6"] { stroke: var(--blue); stroke-width: 2.8; }
+/* SVG text inherits the stroke of its group; a hovered part must not outline its labels. */
+.drawing text { stroke: none; }
 .hero:has(tr[data-part="1"]:hover) .callout[data-part="1"] circle,
 .hero:has(tr[data-part="2"]:hover) .callout[data-part="2"] circle,
 .hero:has(tr[data-part="3"]:hover) .callout[data-part="3"] circle,
