@@ -12,7 +12,7 @@ dockma runs the Docker Engine in a minimal Linux VM on Apple's Virtualization.fr
 
 | Feature | What you get |
 |---|---|
-| Minimal guest | A custom 6.18 LTS kernel with only what Docker needs, no modules, and a busybox initramfs with Docker's static binaries. Docker is ready about 1.0 s after boot starts. |
+| Minimal guest | A custom 7.3 LTS kernel with only what Docker needs, no modules, and a busybox initramfs with Docker's static binaries. Docker is ready about 1.0 s after boot starts. |
 | Shared home | `$HOME` is mounted into the VM at the same path, so `docker run -v "$PWD:/src"` works anywhere under it. |
 | Ports on localhost | `-p 8080:80` answers on `localhost:8080` (IPv4 and IPv6), UDP included. Ports below 1024 work too ([details](#ports-below-1024)). |
 | Containers reach the Mac | `host.docker.internal` and `--add-host name:host-gateway` resolve to the Mac, as on Docker Desktop. A Mac service must listen on more than `127.0.0.1` to be reachable. |
@@ -106,7 +106,7 @@ $ dockma status
 state:    running
 docker:   ready (/Users/you/.dockma/docker.sock)
 uptime:   12m 4s
-vm:       6 CPUs, 4096 MiB, kernel 6.18.57-dockma
+vm:       6 CPUs, 4096 MiB, kernel 7.3.11-dockma
 agent:    connected 0.6.1
 ports:    8080, 1053/udp
 daemon:   pid 55658
@@ -234,7 +234,7 @@ For maintainers, [docs/architecture.md](docs/architecture.md) has the components
   - runs `fstrim` hourly, so `data.img` shrinks after you delete images;
   - accepts vsock connections only from the host (CID 2); the kernel has no vsock loopback.
 
-**Guest image.** `vm/Dockerfile` builds everything with pinned, sha256-checked versions: kernel 6.18.57, Docker 29.9.1, Alpine 3.24 and Go 1.27. The build fails if an option in `vm/kernel/dockma.config` doesn't survive `olddefconfig`, or the config misses an entry on moby's `check-config.sh` required list (iptables-only options are exempt). The result is a 9.6 MB kernel and a 68 MB lz4 initramfs that unpacks to about 163 MB of guest RAM. lz4 is larger than zstd but unpacks in about 75 ms instead of 185 ms.
+**Guest image.** `vm/Dockerfile` builds everything with pinned, sha256-checked versions: kernel 7.3.11, Docker 29.10.2, Alpine 3.25 and Go 1.27. The build fails if an option in `vm/kernel/dockma.config` doesn't survive `olddefconfig`, or the config misses an entry on moby's `check-config.sh` required list (iptables-only options are exempt). The result is a 10.6 MB kernel and a 69 MB lz4 initramfs that unpacks to about 165 MB of guest RAM. lz4 is larger than zstd but unpacks in about 75 ms instead of 185 ms.
 
 ## Development
 

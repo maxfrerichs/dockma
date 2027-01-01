@@ -18,7 +18,7 @@ dockma runs Docker Engine in a minimal Linux VM on Apple's Virtualization.framew
 
 ## Positioning
 
-- The guest exists only to run Docker. A custom 6.18 LTS kernel, configured from `tinyconfig`, with no modules, and a busybox initramfs with Docker's static binaries. One Dockerfile builds all of it (`make guest`).
+- The guest exists only to run Docker. A custom 7.3 LTS kernel, configured from `tinyconfig`, with no modules, and a busybox initramfs with Docker's static binaries. One Dockerfile builds all of it (`make guest`).
 - It uses Apple's own Virtualization.framework directly: a Swift daemon (`dockmad`) owns the VM, and a Go agent in the guest serves vsock.
 - Free, MIT licensed, no account.
 - Honest about its state: early development, Apple Silicon only, tested on macOS 27. For a production-ready tool, the site recommends Colima.

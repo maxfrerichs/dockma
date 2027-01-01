@@ -12,7 +12,7 @@ dockma runs Docker on macOS inside a minimal Linux VM booted with Virtualization
 
 The project has two halves:
 - **Host (Swift).** The `dockma` CLI, plus a long-lived `dockmad` (installed next to `dockma`, the only binary with the virtualization entitlement) that a per-user launchd job runs: `io.dockma.daemon` for `~/.dockma`, `io.dockma.daemon.<8 hex of SHA-256 of the state path>` for any other `DOCKMA_HOME` (`LaunchAgent.label(for:)`). The default label is a frozen name. The daemon owns the `VZVirtualMachine`.
-- **Guest (`vm/`).** A custom 6.18 LTS kernel, a busybox initramfs, Docker's static binaries and `dockma-agent` (static Go).
+- **Guest (`vm/`).** A custom 7.3 LTS kernel, a busybox initramfs, Docker's static binaries and `dockma-agent` (static Go).
 
 `docs/architecture.md` is the maintainers' map: component and flow diagrams (Mermaid), each with a table of links to the code by file and symbol. The source map below stays the per-file index. Update the page when a flow or component it shows changes. `scripts/check-doc-refs.py` (in `lint.yml`) catches links to renamed or removed files and symbols, but not a diagram that no longer matches the code.
 
@@ -81,7 +81,7 @@ swift test --filter DockmaCoreTests.planIsEmptyWhenNothingChanged   # one test
 Agent tests run inside `make guest`, in the Dockerfile's `go vet` and `go test` step. To run them alone:
 
 ```sh
-tar cf - -C vm agent | docker run --rm -i golang:1.27-alpine sh -c 'tar xf - && cd agent && go test ./...'
+tar cf - -C vm agent | docker run --rm -i golang:1.27-alpine3.25 sh -c 'tar xf - && cd agent && go test ./...'
 ```
 
 `dockmad` runs only as a launchd job: launchd hands the Mach service to no other process. To debug it from its first instruction, start with `DOCKMA_WAIT_FOR_DEBUGGER=1 dockma start` (launchd starts it suspended) and attach lldb.

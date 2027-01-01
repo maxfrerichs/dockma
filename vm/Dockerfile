@@ -3,20 +3,20 @@
 # and an lz4 initramfs (dockma-initrd.img), named as LinuxKit names its
 # kernel+initrd output. Build with `make guest`; outputs land in vm/out/.
 
-ARG ALPINE=alpine:3.24
-ARG GOLANG=golang:1.27-alpine
+ARG ALPINE=alpine:3.25
+ARG GOLANG=golang:1.27-alpine3.25
 
 # --- Kernel ----------------------------------------------------------------
 FROM ${ALPINE} AS kernel-src
-ARG KERNEL_VERSION=6.18.57
-ARG KERNEL_SHA256=5bd9acdc82ec5efc3790ae840e5aaa40dfde7efff261cf6dde902dc570acf98c
-ARG MOBY_VERSION=29.9.1
+ARG KERNEL_VERSION=7.3.11
+ARG KERNEL_SHA256=8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e
+ARG MOBY_VERSION=29.10.2
 # contrib/check-config.sh at the docker-v${MOBY_VERSION} tag; it runs in this
 # stage before the kernel is built, so it is pinned like the sources.
-ARG CHECK_CONFIG_SHA256=fda4343e9b50c47896653ca774ccbe9614bfcdb60f080d2b6277baf27efc0a71
+ARG CHECK_CONFIG_SHA256=07dd6666c6f1edb3c8f6e534aeb0926683967e4dca358c4e7df53582713f7f4d
 RUN apk add --no-cache build-base linux-headers bison flex bc perl openssl-dev elfutils-dev xz bash zstd
 WORKDIR /build
-RUN wget -q https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${KERNEL_VERSION}.tar.xz \
+RUN wget -q https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_VERSION%%.*}.x/linux-${KERNEL_VERSION}.tar.xz \
  && echo "${KERNEL_SHA256}  linux-${KERNEL_VERSION}.tar.xz" | sha256sum -c - \
  && tar xf linux-${KERNEL_VERSION}.tar.xz && rm linux-${KERNEL_VERSION}.tar.xz \
  && mv linux-${KERNEL_VERSION} linux \
@@ -72,7 +72,7 @@ RUN go mod download
 COPY agent/ ./
 ARG DEBUG=0
 # Go checks the module against sum.golang.org, as it does the agent's dependencies.
-ARG DELVE_VERSION=v1.27.2
+ARG DELVE_VERSION=v1.28.0
 # The debug guest's agent keeps its symbols and skips optimizations for Delve.
 RUN go vet ./... && go test ./... \
  && mkdir -p /out/debug \
@@ -85,8 +85,8 @@ RUN go vet ./... && go test ./... \
 
 # --- Docker static bundle --------------------------------------------------
 FROM ${ALPINE} AS docker
-ARG DOCKER_VERSION=29.9.1
-ARG DOCKER_SHA256=3e93cc6d1a686456a3b18eefdde26467a837a7a2b257af22e27cba1dbc1b2018
+ARG DOCKER_VERSION=29.10.2
+ARG DOCKER_SHA256=99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f
 WORKDIR /build
 RUN wget -q https://download.docker.com/linux/static/stable/aarch64/docker-${DOCKER_VERSION}.tgz \
  && echo "${DOCKER_SHA256}  docker-${DOCKER_VERSION}.tgz" | sha256sum -c - \

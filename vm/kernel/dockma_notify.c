@@ -30,7 +30,7 @@ static void dn_modified(struct dentry *dentry)
 	struct inode *inode = d_inode(dentry);
 	struct fuse_conn *fc = get_fuse_conn(inode);
 
-	/* killsb guards fc->mounts, which fuse_ilookup() walks; as fs/fuse/dev.c does. */
+	/* killsb guards fc->mounts, which fuse_ilookup() walks; as fs/fuse/notify.c does. */
 	down_read(&fc->killsb);
 	fuse_reverse_inval_inode(fc, get_node_id(inode), 0, 0);
 	up_read(&fc->killsb);
