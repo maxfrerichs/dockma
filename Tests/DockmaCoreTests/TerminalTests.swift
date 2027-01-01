@@ -28,6 +28,8 @@ import Testing
     #expect(TerminalText.sanitized("\u{1B}[1;31mred\u{1B}[0m text") == "red text")
     #expect(TerminalText.sanitized("\u{1B}]0;title\u{07}a\tb\u{08}") == "a b")
     #expect(TerminalText.sanitized("\u{1B}]8;;url\u{1B}\\link") == "link")
+    // Line breaks survive, a TTY's \r\n included; each line is cleaned.
+    #expect(TerminalText.sanitizedLines("a\u{1B}]52;c;eA==\u{07}\r\nb\n\nc") == "a\nb\n\nc")
     #expect(TerminalText.sanitized("plain µs") == "plain µs")
 }
 

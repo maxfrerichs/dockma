@@ -65,6 +65,13 @@ public enum Terminal {
         try? FileHandle.standardError.write(contentsOf: Data((message + "\n").utf8))
     }
 
+    /// `text` ready to print to `fd`: guest log text can carry escape
+    /// sequences (a window title, the clipboard), so a terminal gets it
+    /// `sanitizedLines`; a pipe or file gets it unchanged.
+    public static func forDisplay(_ text: String, on fd: Int32) -> String {
+        isTerminal(fd) ? TerminalText.sanitizedLines(text) : text
+    }
+
     /// Whether `fd` is a terminal.
     public static func isTerminal(_ fd: Int32) -> Bool { isatty(fd) == 1 }
 

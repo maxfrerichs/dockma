@@ -112,12 +112,12 @@ struct Start: ParsableCommand {
             try? agent.bootout()
             progress?.finish()
             Terminal.printError(errorStyle.failure("The dockma daemon exited during startup. Its log:"))
-            if let log = LogTail.lastLines(of: paths.daemonLog, count: 15) { Terminal.printError(log) }
+            if let log = LogTail.lastLines(of: paths.daemonLog, count: 15) { Terminal.printError(Terminal.forDisplay(log, on: STDERR_FILENO)) }
             throw ExitCode.failure
         } catch StartFailure.timedOut {
             progress?.finish()
             Terminal.printError(errorStyle.failure("Docker did not answer within \(timeout)s. Last console output:"))
-            if let log = LogTail.lastLines(of: paths.consoleLog, count: 20) { Terminal.printError(log) }
+            if let log = LogTail.lastLines(of: paths.consoleLog, count: 20) { Terminal.printError(Terminal.forDisplay(log, on: STDERR_FILENO)) }
             throw ExitCode.failure
         }
         progress?.finish()
@@ -375,7 +375,7 @@ struct Logs: ParsableCommand {
         guard let text = LogTail.lastLines(of: url, count: lines) else {
             throw DockmaError("no log at \(url.path) yet")
         }
-        if !text.isEmpty { print(text) }
+        if !text.isEmpty { print(Terminal.forDisplay(text, on: STDOUT_FILENO)) }
         if follow { LogFollower(url: url).follow() }
     }
 }
@@ -388,11 +388,16 @@ struct LogFollower {
     /// Prints what is appended to the log from now on; never returns.
     func follow() -> Never {
         var tail = LogTail(url: url, fromStart: false)
+        // On a terminal, whole lines are printed without escape sequences.
+        var splitter = Terminal.isTerminal(STDOUT_FILENO) ? LogLineSplitter() : nil
         while true {
             Thread.sleep(forTimeInterval: 0.3)
             while true {
-                let data = tail.readAppended()
+                var data = tail.readAppended()
                 if data.isEmpty { break }
+                if let lines = splitter?.lines(appending: data) {
+                    data = Data(lines.map { TerminalText.sanitized($0) + "\n" }.joined().utf8)
+                }
                 // The reader went away, as with `| head`.
                 guard (try? FileHandle.standardOutput.write(contentsOf: data)) != nil else { Foundation.exit(0) }
             }

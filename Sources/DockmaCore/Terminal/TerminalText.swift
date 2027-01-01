@@ -36,6 +36,14 @@ public enum TerminalText {
         return String(result)
     }
 
+    /// `text` with each line `sanitized`, for printing guest output to a
+    /// terminal; a `\r\n` line break becomes `\n`.
+    public static func sanitizedLines(_ text: String) -> String {
+        text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
+            .map { sanitized(String($0)) }
+            .joined(separator: "\n")
+    }
+
     /// `line` cut to fit `width` columns with an ellipsis. One column stays
     /// free: a line that fills or wraps the row would break the cursor-up
     /// arithmetic of a redraw. Counts Characters as one column each, which
