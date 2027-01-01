@@ -59,6 +59,25 @@ Before a run: plug in to power, turn off Low Power Mode, and quit other heavy ap
 
 Images and the source are pinned: the image digests are in `meta.json`, and the git tarball's sha256 is in the script.
 
+## Guest I/O and network facts
+
+Read on the e2e VM on 2027-01-01 (guest 7.3.11, Docker 29.10.2). They say which tuning is worth measuring:
+
+| fact | value | consequence |
+|---|---|---|
+| `vda` scheduler | was `mq-deadline`; now `none`, the only one built in | Switched at runtime, three alternating rounds on one boot: `none` gave 4.5% more 4k random-read IOPS at QD1 and 9.5% more at QD16 (about 205k → 225k), with no overlap between rounds. Random writes gained 1–2%; fsync and sequential writes were within noise. The disk suite now has QD16 cases. |
+| `vda` rotational | `1` | The kernel treats the data disk as a spinning disk. |
+| `vda` queues | 1 hardware queue, `nr_requests` 256 | |
+| `vda` discard | `discard_max_bytes` 64 GiB | VZ passes discard through, so the hourly `fstrim` shrinks `data.img`. |
+| Docker storage | `overlayfs` containerd snapshotter | |
+| Tunnel read size | a 4 KiB `bufio.Reader` on the host → guest TCP path | A 64 KiB buffer measured the same (about 4.4–4.6 Gbit/s upload through a published port, iperf3, A/B on the same kernel), so the change was dropped. |
+| Kernel hardening | `STACKPROTECTOR_STRONG`, `HARDENED_USERCOPY`, `RANDOMIZE_BASE` (KASLR active: VZ passes a seed) | A/B over two rounds each: boot 459–514 ms against 462–481 ms, `docker run --rm true` 0.092–0.094 s against 0.091–0.092 s, QD16 reads and new connections within noise. Kept. |
+| ext4 `lazytime` | not set (`noatime` only) | Remounted at runtime, three alternating rounds: fsync, fdatasync and buffered 4k writes the same or slightly lower with `lazytime`. Not adopted. |
+| `userland-proxy: false` | docker-proxy stays on | Without it: new connections +20% (about 2,230 → 2,710 req/s), UDP +13%, TCP upload +7%, download the same; e2e passed. But a port published on IPv6 only (`-p '[::]:80:80'`) is no longer reachable from the Mac, because the agent dials `::1` and Docker doesn't NAT it. Not adopted; it would need the agent to dial such ports another way. |
+| `eth0` offloads | TX checksum, scatter-gather, TSO (v4 and v6), GSO and GRO on; RX checksum on (fixed); 1 channel, MTU 1500 | Nothing to turn on in the guest. |
+
+Baseline of the new network cases, dockma only (e2e VM, 3 rounds, with a second dockma VM idle beside it, so not for publishing): a new connection per request through a published port 2,270–2,330 req/s; `/_ping` on docker.sock 0.32 ms; a DNS lookup of a public name 0.95–1.05 ms; TCP upload through a published port 4.4 Gbit/s; download 5.5–5.8 Gbit/s.
+
 ## Reading the results
 
 Each cell shows median (IQR, n). The best median is in bold. `≈` marks an engine whose IQR overlaps the best one's: with this many samples, that difference is not clear. Don't publish a ranking built on `≈` cells.
