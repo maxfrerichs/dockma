@@ -10,10 +10,10 @@ ARG GOLANG=golang:1.27-alpine3.25
 FROM ${ALPINE} AS kernel-src
 ARG KERNEL_VERSION=6.18.57
 ARG KERNEL_SHA256=5bd9acdc82ec5efc3790ae840e5aaa40dfde7efff261cf6dde902dc570acf98c
-ARG MOBY_VERSION=29.9.1
+ARG MOBY_VERSION=29.10.2
 # contrib/check-config.sh at the docker-v${MOBY_VERSION} tag; it runs in this
 # stage before the kernel is built, so it is pinned like the sources.
-ARG CHECK_CONFIG_SHA256=fda4343e9b50c47896653ca774ccbe9614bfcdb60f080d2b6277baf27efc0a71
+ARG CHECK_CONFIG_SHA256=07dd6666c6f1edb3c8f6e534aeb0926683967e4dca358c4e7df53582713f7f4d
 RUN apk add --no-cache build-base linux-headers bison flex bc perl openssl-dev elfutils-dev xz bash zstd
 WORKDIR /build
 RUN wget -q https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${KERNEL_VERSION}.tar.xz \
@@ -85,8 +85,8 @@ RUN go vet ./... && go test ./... \
 
 # --- Docker static bundle --------------------------------------------------
 FROM ${ALPINE} AS docker
-ARG DOCKER_VERSION=29.9.1
-ARG DOCKER_SHA256=3e93cc6d1a686456a3b18eefdde26467a837a7a2b257af22e27cba1dbc1b2018
+ARG DOCKER_VERSION=29.10.2
+ARG DOCKER_SHA256=99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f
 WORKDIR /build
 RUN wget -q https://download.docker.com/linux/static/stable/aarch64/docker-${DOCKER_VERSION}.tgz \
  && echo "${DOCKER_SHA256}  docker-${DOCKER_VERSION}.tgz" | sha256sum -c - \
