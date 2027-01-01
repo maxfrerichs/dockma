@@ -3,8 +3,8 @@
 # and an lz4 initramfs (dockma-initrd.img), named as LinuxKit names its
 # kernel+initrd output. Build with `make guest`; outputs land in vm/out/.
 
-ARG ALPINE=alpine:3.24
-ARG GOLANG=golang:1.27-alpine
+ARG ALPINE=alpine:3.25
+ARG GOLANG=golang:1.27-alpine3.25
 
 # --- Kernel ----------------------------------------------------------------
 FROM ${ALPINE} AS kernel-src
