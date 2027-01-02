@@ -60,6 +60,27 @@ import Testing
     #expect(reader.readLine() == nil)  // unterminated tail at EOF is dropped
 }
 
+@Test func lineReaderRefusesAnOverlongLine() async throws {
+    var fds: [Int32] = [0, 0]
+    #expect(socketpair(AF_UNIX, SOCK_STREAM, 0, &fds) == 0)
+    let (readEnd, writeEnd) = (fds[0], fds[1])
+    defer { close(writeEnd) }
+    SocketOptions.disableSIGPIPE(on: writeEnd)
+    // A reader that doesn't stop at the limit would block here, not pass.
+    SocketOptions.setTimeout(seconds: 5, on: readEnd, for: [SO_RCVTIMEO])
+    let payload = Data("ok\n".utf8) + Data(repeating: UInt8(ascii: "x"), count: LineReader.maxLineBytes + 256 * 1024)
+    // The writer blocks once the socket buffer is full, so it needs its own thread.
+    async let written = runOnThread { writeAll(payload, to: writeEnd) }
+    let lines = await runOnThread { () -> [Data?] in
+        let reader = LineReader(fd: readEnd)
+        return [reader.readLine(), reader.readLine()]
+    }
+    close(readEnd)
+    #expect(lines == [Data("ok".utf8), nil])
+    // The write fails because the reader gave up before taking every byte.
+    #expect(await written == false)
+}
+
 @Test func launchAgentPlistRunsDaemon() throws {
     let paths = Paths(root: URL(fileURLWithPath: "/Users/x/.dockma"), home: URL(fileURLWithPath: "/Users/x"))
     let agent = LaunchAgent(paths: paths, executable: "/opt/dockma/bin/dockmad")

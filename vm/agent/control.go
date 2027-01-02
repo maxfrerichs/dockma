@@ -122,6 +122,10 @@ func handleControl(c net.Conn, ports *portWatcher, files *fileevents.Forwarder) 
 			log.Printf("control: unknown message type %q", m.Type)
 		}
 	}
+	// A line over the scanner's 64 KiB limit ends the connection; the dialer reconnects.
+	if err := scanner.Err(); err != nil {
+		log.Printf("control: %v", err)
+	}
 }
 
 func utsString(b []int8) string {

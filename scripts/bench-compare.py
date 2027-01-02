@@ -284,6 +284,15 @@ def suite_disk(engine, rec, args):
     rec(engine, "disk", "container fs seq write 1 GiB", w["bw_bytes"] / 1e6, "MB/s", "higher")
     w = fio(engine, directory="/tmp", rw="randwrite", bs="4k", size="256m", fsync=1, runtime=20, time_based=1)
     rec(engine, "disk", "container fs 4k randwrite + fsync", w["iops"], "IOPS", "higher")
+    # Queue depth 16 with O_DIRECT on a volume (the data disk itself, no
+    # overlay, no page cache): the only case where the block scheduler shows.
+    try:
+        for rw in ("randread", "randwrite"):
+            w = fio(engine, "-v", "dockma-bench-fio:/d", directory="/d", rw=rw, bs="4k", size="1g", direct=1,
+                    ioengine="libaio", iodepth=16, runtime=20, time_based=1)
+            rec(engine, "disk", f"volume 4k {rw} QD16 direct", w["iops"], "IOPS", "higher")
+    finally:
+        engine.docker("volume", "rm", "-f", "dockma-bench-fio", check=False)
 
 
 def suite_mount(engine, rec, args):
@@ -360,12 +369,19 @@ def suite_network(engine, rec, args):
         rec(engine, "network", "container↔container (bridge)", out["end"]["sum_received"]["bits_per_second"] / 1e9, "Gbit/s", "higher")
 
         engine.docker("run", "-d", "--name", "dockma-bench-http", "--tmpfs", "/w:size=1100m", "-p", f"{PORT}:8080", TOOLS,
-                      "sh", "-c", "head -c 1073741824 /dev/zero >/w/blob && exec httpd -f -p 8080 -h /w")
+                      "sh", "-c", "echo ok >/w/small && head -c 1073741824 /dev/zero >/w/blob && exec httpd -f -p 8080 -h /w")
         url = f"http://127.0.0.1:{PORT}/blob"
         wait_for(lambda: subprocess.run(["curl", "-sfI", "-o", "/dev/null", url]).returncode == 0, 60, "published port")
         for _ in range(3):
             speed = float(run(["curl", "-sf", "-o", "/dev/null", "-w", "%{speed_download}", url]))
             rec(engine, "network", "published port → macOS (HTTP 1 GiB)", speed * 8 / 1e9, "Gbit/s", "higher")
+        rate, stalled = http_requests_per_second(PORT, 300)
+        rec(engine, "network", "published port, new connection per request", rate, "req/s", "higher")
+        rec(engine, "network", "published port, responses that never ended (of 300)", stalled, "count", "lower")
+        rec(engine, "network", "docker.sock /_ping round trip", socket_ping_ms(engine.socket, 200), "ms", "lower")
+        # Against the VM's resolver, as a container on the default bridge uses it; the upstream is the Mac's.
+        secs = dict(in_container_times(engine, "t dns sh -c 'for i in $(seq 200); do nslookup example.com >/dev/null; done'"))["dns"]
+        rec(engine, "network", "DNS lookup of a public name", secs / 200 * 1000, "ms", "lower")
 
         if shutil.which("iperf3"):
             server = subprocess.Popen(["iperf3", "-s", "-1", "-p", "18082"], stdout=subprocess.DEVNULL)
@@ -383,10 +399,41 @@ def suite_network(engine, rec, args):
             out = json.loads(run(["iperf3", "-c", "127.0.0.1", "-p", "18083", "-u", "-b", "0", "-l", "1400", "-t", "10", "-J"]))
             s = out["end"]["sum"]
             rec(engine, "network", "UDP published port, macOS → container", s["bits_per_second"] * (1 - s["lost_percent"] / 100) / 1e9, "Gbit/s", "higher")
+            # The server takes one test at a time, so the same container serves the TCP run.
+            out = json.loads(run(["iperf3", "-c", "127.0.0.1", "-p", "18083", "-t", "10", "-J"]))
+            rec(engine, "network", "TCP published port, macOS → container (iperf3)", out["end"]["sum_received"]["bits_per_second"] / 1e9, "Gbit/s", "higher")
         else:
             log("  iperf3 not on the Mac: skipping container → macOS and UDP")
     finally:
         engine.docker("rm", "-f", "dockma-bench-iperf", "dockma-bench-http", "dockma-bench-udp", check=False)
+
+
+def http_requests_per_second(port, count):
+    """Sequential HTTP/1.0 GETs of a small file, each on a new TCP connection,
+    as (requests per second, requests whose response never ended)."""
+    request = f"GET /small HTTP/1.0\r\nHost: 127.0.0.1:{port}\r\n\r\n".encode()
+    stalled = 0
+    t0 = time.monotonic()
+    for _ in range(count):
+        with socket.create_connection(("127.0.0.1", port), timeout=2) as c:
+            c.sendall(request)
+            try:
+                while c.recv(65536):
+                    pass
+            except TimeoutError:
+                # dockma loses the guest's EOF on about 1 in 10,000 tunnels; not counted in the rate.
+                stalled += 1
+    elapsed = time.monotonic() - t0 - stalled * 2
+    return (count - stalled) / elapsed, stalled
+
+
+def socket_ping_ms(sock, count):
+    """Mean milliseconds per /_ping, each on a new connection to the engine's socket."""
+    t0 = time.monotonic()
+    for _ in range(count):
+        if not ping(sock):
+            raise RuntimeError(f"{sock} stopped answering /_ping")
+    return (time.monotonic() - t0) / count * 1000
 
 
 def timed(fn):

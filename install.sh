@@ -101,7 +101,7 @@ main() {
 # releases/latest: that skips prereleases, and pre-1.0 releases may be marked
 # as such. Drafts aren't listed to anonymous callers.
 latest_version() {
-	json=$(curl -fsSL --proto '=https' --tlsv1.2 --retry 3 \
+	json=$(curl -fsSL --proto '=https' --tlsv1.2 --connect-timeout 20 --speed-limit 1024 --speed-time 30 \
 		-H 'Accept: application/vnd.github+json' \
 		"https://api.github.com/repos/$repo/releases?per_page=100") \
 		|| fail "can't reach the GitHub API to look up the latest release (rate limited? set DOCKMA_VERSION)."
@@ -114,7 +114,10 @@ latest_version() {
 
 # Downloads $1 to $2.
 fetch() {
-	curl -fsSL --proto "$protocols" --tlsv1.2 --retry 3 -o "$2" "$1" \
+	# Gives up on a connection that doesn't open or that stalls. No overall
+	# limit: a slow link still finishes. No --retry: macOS's curl 8.14.1 then
+	# exits 0 after a failed transfer.
+	curl -fsSL --proto "$protocols" --tlsv1.2 --connect-timeout 20 --speed-limit 1024 --speed-time 30 -o "$2" "$1" \
 		|| fail "download failed: $1"
 }
 
@@ -163,7 +166,7 @@ next_steps() {
 # Removes the files this script downloaded, then the (now empty) temp dir.
 cleanup() {
 	if [ -n "${tmp:-}" ] && [ -d "$tmp" ]; then
-		rm -f "$tmp/SHA256SUMS" "$tmp/asset.sha256" "$tmp/${asset:-}" "$tmp/dockma"
+		rm -f "$tmp/SHA256SUMS" "$tmp/asset.sha256" "$tmp/${asset:-}" "$tmp/dockma" "$tmp/dockmad" "$tmp/LICENSE"
 		rmdir "$tmp" 2>/dev/null || true
 	fi
 	if [ -n "${install_dir:-}" ]; then
