@@ -166,7 +166,7 @@ next_steps() {
 # Removes the files this script downloaded, then the (now empty) temp dir.
 cleanup() {
 	if [ -n "${tmp:-}" ] && [ -d "$tmp" ]; then
-		rm -f "$tmp/SHA256SUMS" "$tmp/asset.sha256" "$tmp/${asset:-}" "$tmp/dockma"
+		rm -f "$tmp/SHA256SUMS" "$tmp/asset.sha256" "$tmp/${asset:-}" "$tmp/dockma" "$tmp/dockmad" "$tmp/LICENSE"
 		rmdir "$tmp" 2>/dev/null || true
 	fi
 	if [ -n "${install_dir:-}" ]; then

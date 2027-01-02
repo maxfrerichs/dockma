@@ -14,6 +14,7 @@ All notable changes to dockma are recorded here. The format follows [Keep a Chan
 
 ### Fixed
 - `dockma install` and `install.sh` report a failed download as such. Before, with macOS's curl 8.14.1, a failed download (a missing release, a refused connection) counted as a success, and the install stopped later with a misleading "doesn't exist" error. They also give up on a download that fails to connect within 20 s or stalls below 1 KiB/s for 30 s, where they used to wait forever and, for `dockma install`, block every later install. A failed download is no longer retried: run the command again.
+- `install.sh` removes its whole temporary directory. Before, each run left `LICENSE` in `$TMPDIR`, and since 0.7.0 also a copy of `dockmad` (about 1 MB).
 - The agent notices a dockerd that accepts connections but stops answering: it marks Docker as not ready and retries, instead of waiting forever with published ports frozen. Needs the new guest (`dockma install`, or `make guest install-guest`) and `dockma restart`. The agent is 0.7.4.
 - `dockma logs`, `logs -f` and the log excerpts that a failed `dockma start` prints no longer pass escape sequences from the VM's logs to your terminal, so a container can't set your terminal's title or clipboard through them. Output to a pipe or a file is unchanged.
 - The daemon drops an agent connection that sends a line over 1 MiB, instead of buffering it without limit. The agent reconnects.
